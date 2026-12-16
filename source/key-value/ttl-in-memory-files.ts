@@ -23,7 +23,7 @@ export class TtlKeyValueInMemoryFiles<K extends string, V> implements ExtendedSt
 		}
 
 		if (Number.isFinite(cleanupIntervalMilliseconds) && cleanupIntervalMilliseconds > 0) {
-			setInterval(async () => this.#cleanupOld(), cleanupIntervalMilliseconds);
+			setInterval(() => this.#cleanupOld(), cleanupIntervalMilliseconds);
 		}
 	}
 

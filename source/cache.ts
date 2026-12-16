@@ -70,7 +70,7 @@ export class Cache<K extends string, V> {
 		if (keysToBeLoaded.length > 0) {
 			const queryResults = await this.#query(keysToBeLoaded);
 			await Promise.all(
-				Object.entries<V>(queryResults).map(async ([key, value]) =>
+				Object.entries<V>(queryResults).map(([key, value]) =>
 					this.#store.set(key as K, value, this.#ttl),
 				),
 			);

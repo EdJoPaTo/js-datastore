@@ -28,5 +28,5 @@ export async function cleanupOld<K extends string, V>(
 		}
 	}
 
-	await Promise.all(toBeDeleted.map(async (o) => deleteFunction(o)));
+	await Promise.all(toBeDeleted.map((o) => Promise.resolve(deleteFunction(o))));
 }

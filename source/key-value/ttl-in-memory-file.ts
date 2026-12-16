@@ -24,7 +24,7 @@ export class TtlKeyValueInMemoryFile<K extends string, V> implements ExtendedSto
 		}
 
 		if (Number.isFinite(cleanupIntervalMilliseconds) && cleanupIntervalMilliseconds > 0) {
-			setInterval(async () => this.#cleanupOld(), cleanupIntervalMilliseconds);
+			setInterval(() => this.#cleanupOld(), cleanupIntervalMilliseconds);
 		}
 	}
 
@@ -66,7 +66,7 @@ export class TtlKeyValueInMemoryFile<K extends string, V> implements ExtendedSto
 	}
 
 	async #cleanupOld(): Promise<void> {
-		await cleanupOld(this.#inMemoryStorage, async (key) => this.delete(key));
+		await cleanupOld(this.#inMemoryStorage, (key) => this.delete(key));
 	}
 
 	#createFileContent(): Record<string, unknown> {

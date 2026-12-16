@@ -18,7 +18,6 @@
 		"func-style": ["error", "declaration"],
 		"import/no-duplicates": ["error", { "preferInline": true }],
 		"no-warning-comments": "warn",
-		"require-await": "allow",
 		"typescript/array-type": ["error", { "default": "array-simple" }],
 		"typescript/explicit-module-boundary-types": "error",
 		"typescript/no-import-type-side-effects": "error",
@@ -27,7 +26,6 @@
 		"typescript/no-unsafe-type-assertion": "allow",
 		"typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
 		"typescript/prefer-readonly-parameter-types": ["error", { "ignoreInferredTypes": true }],
-		"typescript/require-await": "allow",
 		"typescript/strict-boolean-expressions": [
 			"allow",
 			{
