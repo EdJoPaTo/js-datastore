@@ -36,7 +36,7 @@ export class TtlKeyValueInMemoryFiles<K extends string, V> implements ExtendedSt
 	get(key: K): V | undefined {
 		const now = Date.now();
 		const entry = this.#inMemoryStorage.get(key);
-		if (entry?.until && entry.until > now) {
+		if (entry?.until !== undefined && entry.until > now) {
 			return entry.value;
 		}
 

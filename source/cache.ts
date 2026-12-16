@@ -41,7 +41,7 @@ export class Cache<K extends string, V> {
 	async get(key: K, forceQuery = false): Promise<V> {
 		if (!forceQuery) {
 			const value = await this.#store.get(key);
-			if (value) {
+			if (value !== undefined) {
 				return value;
 			}
 		}
@@ -59,7 +59,7 @@ export class Cache<K extends string, V> {
 				keys.map(async (key) => [key, await this.#store.get(key)] as const),
 			);
 			for (const [key, value] of current) {
-				if (value) {
+				if (value !== undefined) {
 					result[key] = value;
 				}
 			}
