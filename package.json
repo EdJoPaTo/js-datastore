@@ -23,7 +23,7 @@
 	"scripts": {
 		"build": "rm -rf ./dist && tsc",
 		"prepack": "npm run build",
-		"test": "tsc --sourceMap && oxlint && oxfmt --check && node --test --enable-source-maps"
+		"test": "rm -rf ./dist && tsc --noEmit && oxlint && oxfmt --check && node --enable-source-maps --test"
 	},
 	"dependencies": {
 		"json-stable-stringify": "^1.2.1",
