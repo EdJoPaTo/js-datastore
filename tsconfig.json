@@ -3,7 +3,7 @@
 		"declaration": true,
 		"erasableSyntaxOnly": true,
 		"exactOptionalPropertyTypes": true,
-		"module": "node18",
+		"module": "node20",
 		"moduleDetection": "force",
 		"noEmitOnError": true,
 		"noFallthroughCasesInSwitch": true,
@@ -18,7 +18,7 @@
 		"rootDir": "./source",
 		"skipLibCheck": true,
 		"sourceMap": true,
-		"target": "es2022", // Node.js 18
+		"target": "es2024", // Node.js 22
 		"types": ["node", "write-file-atomic"],
 		"verbatimModuleSyntax": true
 	}
