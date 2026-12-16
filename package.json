@@ -1,6 +1,6 @@
 {
 	"name": "@edjopato/datastore",
-	"version": "0.7.2",
+	"version": "0.8.0",
 	"description": "Handles different ways to store data within Node.js",
 	"license": "MIT",
 	"author": {
