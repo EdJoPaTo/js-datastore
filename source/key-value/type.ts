@@ -1,4 +1,4 @@
-import type {MaybePromise} from '../types.ts';
+import type { MaybePromise } from "../types.ts";
 
 // Do not export this.
 // Either the user wants to use a specific implementation or define the minimal required Store themselves.
@@ -17,14 +17,19 @@ export type Store<K extends string, V> = {
 	readonly get: (key: K) => MaybePromise<V | undefined>;
 
 	/**
-	Set a key to a specific value.
-	@param key key to be set
-	@param value value to set to the key
-	@param ttl time to live of the object in milliseconds from now (when supported by the implementation)
-	*/
+	 * Set a key to a specific value.
+	 *
+	 * @param key Key to be set
+	 * @param value Value to set to the key
+	 * @param ttl Time to live of the object in milliseconds from now (when supported by the
+	 *   implementation)
+	 */
 	readonly set: (key: K, value: V, ttl?: number) => MaybePromise<void>;
 
-	/** Delete a key from the store. Returns true when the key existed, false if the element does not exist. */
+	/**
+	 * Delete a key from the store. Returns true when the key existed, false if the element does not
+	 * exist.
+	 */
 	readonly delete: (key: K) => MaybePromise<boolean>;
 
 	/** Remove all entries */

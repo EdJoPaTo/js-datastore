@@ -1,15 +1,9 @@
-import {
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	unlinkSync,
-} from 'node:fs';
-import {writeJsonFile} from '../write.ts';
-import type {ExtendedStore} from './type.ts';
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
 
-export class KeyValueInMemoryFiles<K extends string, V>
-implements ExtendedStore<K, V> {
+import { writeJsonFile } from "../write.ts";
+import type { ExtendedStore } from "./type.ts";
+
+export class KeyValueInMemoryFiles<K extends string, V> implements ExtendedStore<K, V> {
 	get ttlSupport(): boolean {
 		return false;
 	}
@@ -19,7 +13,7 @@ implements ExtendedStore<K, V> {
 	readonly #inMemoryStorage = new Map<K, V>();
 
 	constructor(directory: string) {
-		mkdirSync(directory, {recursive: true});
+		mkdirSync(directory, { recursive: true });
 		this.#directory = directory;
 
 		const entries = this.#listFromFilesystem();
@@ -61,11 +55,11 @@ implements ExtendedStore<K, V> {
 	}
 
 	#listFromFilesystem(): readonly K[] {
-		return readdirSync(this.#directory).map(o => o.replace('.json', '') as K);
+		return readdirSync(this.#directory).map((o) => o.replace(".json", "") as K);
 	}
 
 	#getFromFilesystem(key: K): V {
-		const content = readFileSync(this.#pathOfKey(key), 'utf8');
+		const content = readFileSync(this.#pathOfKey(key), "utf8");
 		return JSON.parse(content) as V;
 	}
 }

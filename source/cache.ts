@@ -1,9 +1,7 @@
-import {KeyValueInMemory} from './key-value/index.ts';
-import type {MaybePromise} from './types.ts';
+import { KeyValueInMemory } from "./key-value/index.ts";
+import type { MaybePromise } from "./types.ts";
 
-export type Query<K extends string, V> = (
-	keys: readonly K[],
-) => MaybePromise<Record<K, V>>;
+export type Query<K extends string, V> = (keys: readonly K[]) => MaybePromise<Record<K, V>>;
 
 type Store<K extends string, V> = {
 	readonly get: (key: K) => MaybePromise<V | undefined>;
@@ -16,9 +14,13 @@ export type Options<K extends string, V> = {
 	readonly ttl?: number;
 };
 
-export function cacheQueryFromSingle<K extends string, V>(singleQuery: (key: K) => MaybePromise<V>): Query<K, V> {
-	return async keys => {
-		const entries = await Promise.all(keys.map(async (key): Promise<[K, V]> => [key, await singleQuery(key)]));
+export function cacheQueryFromSingle<K extends string, V>(
+	singleQuery: (key: K) => MaybePromise<V>,
+): Query<K, V> {
+	return async (keys) => {
+		const entries = await Promise.all(
+			keys.map(async (key): Promise<[K, V]> => [key, await singleQuery(key)]),
+		);
 		return Object.fromEntries(entries) as Record<K, V>;
 	};
 }
@@ -53,7 +55,9 @@ export class Cache<K extends string, V> {
 	async getMany(keys: readonly K[], force = false): Promise<Record<K, V>> {
 		const result: Partial<Record<K, V>> = {};
 		if (!force) {
-			const current = await Promise.all(keys.map(async key => [key, await this.#store.get(key)] as const));
+			const current = await Promise.all(
+				keys.map(async (key) => [key, await this.#store.get(key)] as const),
+			);
 			for (const [key, value] of current) {
 				if (value) {
 					result[key] = value;
@@ -62,11 +66,14 @@ export class Cache<K extends string, V> {
 		}
 
 		const resultKeySet = new Set(Object.keys(result));
-		const keysToBeLoaded = keys.filter(key => !resultKeySet.has(key));
+		const keysToBeLoaded = keys.filter((key) => !resultKeySet.has(key));
 		if (keysToBeLoaded.length > 0) {
 			const queryResults = await this.#query(keysToBeLoaded);
-			await Promise.all(Object.entries<V>(queryResults).map(async ([key, value]) =>
-				this.#store.set(key as K, value, this.#ttl)));
+			await Promise.all(
+				Object.entries<V>(queryResults).map(async ([key, value]) =>
+					this.#store.set(key as K, value, this.#ttl),
+				),
+			);
 			Object.assign(result, queryResults);
 		}
 

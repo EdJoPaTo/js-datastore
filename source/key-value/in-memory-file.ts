@@ -1,9 +1,9 @@
-import {existsSync, readFileSync, unlinkSync} from 'node:fs';
-import {writeJsonFile} from '../write.ts';
-import type {ExtendedStore} from './type.ts';
+import { existsSync, readFileSync, unlinkSync } from "node:fs";
 
-export class KeyValueInMemoryFile<K extends string, V>
-implements ExtendedStore<K, V> {
+import { writeJsonFile } from "../write.ts";
+import type { ExtendedStore } from "./type.ts";
+
+export class KeyValueInMemoryFile<K extends string, V> implements ExtendedStore<K, V> {
 	get ttlSupport(): boolean {
 		return false;
 	}
@@ -15,7 +15,7 @@ implements ExtendedStore<K, V> {
 	constructor(filepath: string) {
 		this.#filepath = filepath;
 		if (existsSync(filepath)) {
-			const raw = readFileSync(filepath, 'utf8');
+			const raw = readFileSync(filepath, "utf8");
 			const json = JSON.parse(raw) as V[];
 			for (const [key, value] of Object.entries(json)) {
 				this.#inMemoryStorage.set(key as K, value);

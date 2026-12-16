@@ -1,16 +1,10 @@
-import {
-	existsSync,
-	mkdirSync,
-	readdirSync,
-	readFileSync,
-	unlinkSync,
-} from 'node:fs';
-import {writeJsonFile} from '../write.ts';
-import {cleanupOld, createEntry, type Entry} from './time-to-live.ts';
-import type {ExtendedStore} from './type.ts';
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
 
-export class TtlKeyValueInMemoryFiles<K extends string, V>
-implements ExtendedStore<K, V> {
+import { writeJsonFile } from "../write.ts";
+import { cleanupOld, createEntry, type Entry } from "./time-to-live.ts";
+import type { ExtendedStore } from "./type.ts";
+
+export class TtlKeyValueInMemoryFiles<K extends string, V> implements ExtendedStore<K, V> {
 	get ttlSupport(): boolean {
 		return true;
 	}
@@ -19,11 +13,8 @@ implements ExtendedStore<K, V> {
 
 	readonly #inMemoryStorage = new Map<K, Entry<V>>();
 
-	constructor(
-		directory: string,
-		cleanupIntervalMilliseconds: number = 5 * 60 * 1000,
-	) {
-		mkdirSync(directory, {recursive: true});
+	constructor(directory: string, cleanupIntervalMilliseconds: number = 5 * 60 * 1000) {
+		mkdirSync(directory, { recursive: true });
 		this.#directory = directory;
 
 		const entries = this.#listFromFilesystem();
@@ -31,10 +22,7 @@ implements ExtendedStore<K, V> {
 			this.#inMemoryStorage.set(entry, this.#getFromFilesystem(entry));
 		}
 
-		if (
-			Number.isFinite(cleanupIntervalMilliseconds)
-			&& cleanupIntervalMilliseconds > 0
-		) {
+		if (Number.isFinite(cleanupIntervalMilliseconds) && cleanupIntervalMilliseconds > 0) {
 			setInterval(async () => this.#cleanupOld(), cleanupIntervalMilliseconds);
 		}
 	}
@@ -79,16 +67,16 @@ implements ExtendedStore<K, V> {
 	}
 
 	#listFromFilesystem(): readonly K[] {
-		return readdirSync(this.#directory).map(o => o.replace('.json', '') as K);
+		return readdirSync(this.#directory).map((o) => o.replace(".json", "") as K);
 	}
 
 	#getFromFilesystem(key: K): Entry<V> {
-		const content = readFileSync(this.#pathOfKey(key), 'utf8');
+		const content = readFileSync(this.#pathOfKey(key), "utf8");
 		const json = JSON.parse(content) as Entry<V>;
 		return json;
 	}
 
 	async #cleanupOld(): Promise<void> {
-		await cleanupOld(this.#inMemoryStorage, key => this.delete(key));
+		await cleanupOld(this.#inMemoryStorage, (key) => this.delete(key));
 	}
 }

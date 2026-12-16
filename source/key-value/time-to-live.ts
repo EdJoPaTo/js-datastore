@@ -1,4 +1,4 @@
-import type {MaybePromise} from '../types.ts';
+import type { MaybePromise } from "../types.ts";
 
 export type Entry<T> = {
 	readonly value: T;
@@ -6,17 +6,13 @@ export type Entry<T> = {
 	readonly until: number | undefined;
 };
 
-export function createEntry<T>(
-	value: T,
-	ttl: number | undefined,
-	now = Date.now(),
-): Entry<T> {
-	if (typeof ttl !== 'number') {
-		return {value, until: Number.POSITIVE_INFINITY};
+export function createEntry<T>(value: T, ttl: number | undefined, now = Date.now()): Entry<T> {
+	if (typeof ttl !== "number") {
+		return { value, until: Number.POSITIVE_INFINITY };
 	}
 
 	const until = now + ttl;
-	return {value, until};
+	return { value, until };
 }
 
 export async function cleanupOld<K extends string, V>(
@@ -27,10 +23,10 @@ export async function cleanupOld<K extends string, V>(
 	const toBeDeleted: K[] = [];
 
 	for (const [key, value] of map.entries()) {
-		if (typeof value.until === 'number' && value.until < now) {
+		if (typeof value.until === "number" && value.until < now) {
 			toBeDeleted.push(key);
 		}
 	}
 
-	await Promise.all(toBeDeleted.map(async o => deleteFunction(o)));
+	await Promise.all(toBeDeleted.map(async (o) => deleteFunction(o)));
 }

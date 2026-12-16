@@ -3,23 +3,27 @@
 	"version": "0.7.2",
 	"description": "Handles different ways to store data within Node.js",
 	"license": "MIT",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/EdJoPaTo/js-datastore.git"
-	},
 	"author": {
 		"name": "EdJoPaTo",
 		"email": "js-datastore-npm-package@edjopato.de",
 		"url": "https://edjopato.de"
 	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/EdJoPaTo/js-datastore.git"
+	},
+	"files": [
+		"dist",
+		"!**/*.test.*",
+		"!**/test.*"
+	],
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
 	"scripts": {
 		"build": "rm -rf ./dist && tsc",
 		"prepack": "npm run build",
-		"test": "tsc --sourceMap && xo && node --test --enable-source-maps"
-	},
-	"type": "module",
-	"engines": {
-		"node": ">=22"
+		"test": "tsc --sourceMap && oxlint && oxfmt --check && node --test --enable-source-maps"
 	},
 	"dependencies": {
 		"json-stable-stringify": "^1.2.1",
@@ -28,30 +32,12 @@
 	"devDependencies": {
 		"@types/node": "^22.20.1",
 		"@types/write-file-atomic": "^4.0.0",
-		"typescript": "^6.0.2",
-		"xo": "^1.2.2"
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"typescript": "^7.0.2"
 	},
-	"files": [
-		"dist",
-		"!**/*.test.*",
-		"!**/test.*"
-	],
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
-	"xo": [
-		{
-			"rules": {
-				"@typescript-eslint/prefer-readonly-parameter-types": "warn"
-			}
-		},
-		{
-			"files": [
-				"**/*.test.*",
-				"**/test.*"
-			],
-			"rules": {
-				"@typescript-eslint/prefer-readonly-parameter-types": "off"
-			}
-		}
-	]
+	"engines": {
+		"node": ">=22"
+	}
 }

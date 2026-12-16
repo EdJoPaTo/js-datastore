@@ -1,7 +1,6 @@
-import type {ExtendedStore} from './type.ts';
+import type { ExtendedStore } from "./type.ts";
 
-export class KeyValueInMemory<K extends string, V>
-implements ExtendedStore<K, V> {
+export class KeyValueInMemory<K extends string, V> implements ExtendedStore<K, V> {
 	get ttlSupport(): boolean {
 		return false;
 	}

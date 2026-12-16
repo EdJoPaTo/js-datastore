@@ -1,8 +1,7 @@
-import {cleanupOld, createEntry, type Entry} from './time-to-live.ts';
-import type {ExtendedStore} from './type.ts';
+import { cleanupOld, createEntry, type Entry } from "./time-to-live.ts";
+import type { ExtendedStore } from "./type.ts";
 
-export class TtlKeyValueInMemory<K extends string, V>
-implements ExtendedStore<K, V> {
+export class TtlKeyValueInMemory<K extends string, V> implements ExtendedStore<K, V> {
 	get ttlSupport(): boolean {
 		return true;
 	}
@@ -10,10 +9,7 @@ implements ExtendedStore<K, V> {
 	readonly #inMemoryStorage = new Map<K, Entry<V>>();
 
 	constructor(cleanupIntervalMilliseconds: number = 5 * 60 * 1000) {
-		if (
-			Number.isFinite(cleanupIntervalMilliseconds)
-			&& cleanupIntervalMilliseconds > 0
-		) {
+		if (Number.isFinite(cleanupIntervalMilliseconds) && cleanupIntervalMilliseconds > 0) {
 			setInterval(async () => this.#cleanupOld(), cleanupIntervalMilliseconds);
 		}
 	}
@@ -45,6 +41,6 @@ implements ExtendedStore<K, V> {
 	}
 
 	async #cleanupOld(): Promise<void> {
-		await cleanupOld(this.#inMemoryStorage, key => this.delete(key));
+		await cleanupOld(this.#inMemoryStorage, (key) => this.delete(key));
 	}
 }

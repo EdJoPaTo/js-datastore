@@ -1,4 +1,4 @@
-import type {MaybePromise} from '../types.ts';
+import type { MaybePromise } from "../types.ts";
 
 export type RawObjectStorage<T> = {
 	readonly delete: () => MaybePromise<void>;
