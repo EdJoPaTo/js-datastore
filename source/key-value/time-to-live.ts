@@ -30,3 +30,19 @@ export async function cleanupOld<K extends string, V>(
 
 	await Promise.all(toBeDeleted.map((o) => Promise.resolve(deleteFunction(o))));
 }
+
+export function setCleanupOldInterval<K extends string, V>(
+	map: Readonly<ReadonlyMap<K, Entry<V>>>,
+	deleteFunction: (key: K) => MaybePromise<boolean>,
+	cleanupIntervalMilliseconds: number,
+): NodeJS.Timeout | undefined {
+	if (Number.isFinite(cleanupIntervalMilliseconds) && cleanupIntervalMilliseconds > 0) {
+		return setInterval(() => {
+			void cleanupOld(map, deleteFunction).catch((error) => {
+				console.error("cleanupOld in an interval failed to cleanup", error);
+			});
+		});
+	}
+
+	return undefined;
+}

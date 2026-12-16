@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync } from "node:fs";
 
 import { writeJsonFile } from "../write.ts";
-import { cleanupOld, createEntry, type Entry } from "./time-to-live.ts";
+import { createEntry, setCleanupOldInterval, type Entry } from "./time-to-live.ts";
 import type { ExtendedStore } from "./type.ts";
 
 export class TtlKeyValueInMemoryFiles<K extends string, V> implements ExtendedStore<K, V> {
@@ -22,9 +22,11 @@ export class TtlKeyValueInMemoryFiles<K extends string, V> implements ExtendedSt
 			this.#inMemoryStorage.set(entry, this.#getFromFilesystem(entry));
 		}
 
-		if (Number.isFinite(cleanupIntervalMilliseconds) && cleanupIntervalMilliseconds > 0) {
-			setInterval(() => this.#cleanupOld(), cleanupIntervalMilliseconds);
-		}
+		setCleanupOldInterval(
+			this.#inMemoryStorage,
+			(key) => this.delete(key),
+			cleanupIntervalMilliseconds,
+		);
 	}
 
 	keys(): readonly K[] {
@@ -74,9 +76,5 @@ export class TtlKeyValueInMemoryFiles<K extends string, V> implements ExtendedSt
 		const content = readFileSync(this.#pathOfKey(key), "utf8");
 		const json = JSON.parse(content) as Entry<V>;
 		return json;
-	}
-
-	async #cleanupOld(): Promise<void> {
-		await cleanupOld(this.#inMemoryStorage, (key) => this.delete(key));
 	}
 }
